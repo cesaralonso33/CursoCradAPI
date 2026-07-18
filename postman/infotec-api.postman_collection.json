@@ -1,0 +1,449 @@
+{
+    "info": {
+        "name": "Infotec API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "version": "1.0.0"
+    },
+    "item": [
+        {
+            "name": "Eventos",
+            "item": [
+                {
+                    "name": "Listar eventos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/eventos",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "eventos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Crear evento",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"titulo\": \"Evento de prueba\",\n  \"descripcion\": \"Descripción de evento de prueba\",\n  \"fecha_hora\": \"2026-12-01 09:00:00\",\n  \"lugar\": \"Sala principal\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/eventos",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "eventos"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Mostrar evento",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/eventos/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "eventos",
+                                ":id"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Actualizar evento",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"titulo\": \"Evento actualizado\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/eventos/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "eventos",
+                                ":id"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Eliminar evento",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/eventos/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "eventos",
+                                ":id"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Registrar asistentes en evento",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"asistentes_ids\": [1, 2]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/eventos/:id/registrar-asistentes",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "eventos",
+                                ":id",
+                                "registrar-asistentes"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Asistentes",
+            "item": [
+                {
+                    "name": "Listar asistentes",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/asistentes",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "asistentes"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Crear asistente",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre\": \"María López\",\n  \"telefono\": \"555-1234\",\n  \"email\": \"maria@example.com\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/asistentes",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "asistentes"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Mostrar asistente",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/asistentes/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "asistentes",
+                                ":id"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Actualizar asistente",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"telefono\": \"555-5678\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/asistentes/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "asistentes",
+                                ":id"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Eliminar asistente",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/asistentes/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "asistentes",
+                                ":id"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Ponentes",
+            "item": [
+                {
+                    "name": "Listar ponentes",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/ponentes",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "ponentes"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Crear ponente",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre\": \"Andrés Rojas\",\n  \"biografia\": \"Especialista en desarrollo web.\",\n  \"especialidad\": \"Laravel\",\n  \"email\": \"andres@example.com\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/ponentes",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "ponentes"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Mostrar ponente",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/ponentes/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "ponentes",
+                                ":id"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Actualizar ponente",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"especialidad\": \"React\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/ponentes/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "ponentes",
+                                ":id"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Eliminar ponente",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/ponentes/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "ponentes",
+                                ":id"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000"
+        }
+    ]
+}
