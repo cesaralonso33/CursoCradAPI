@@ -14,6 +14,14 @@ class EventoController extends Controller
     public function index()
     {
       $eventos = Evento::with(['ponentes', 'asistentes'])->get();
+
+      // Retornar los recursos recuperados
+        $respuesta = [
+        'eventos' => $eventos,
+        'status' => 200,
+        ];
+
+
         return response()->json($eventos, 200);
     }
 
@@ -47,6 +55,20 @@ class EventoController extends Controller
     public function show(Evento $evento)
     {
         $evento->load(['ponentes', 'asistentes']);
+            // Si el recurso no se pudo recuperar, retornar un mensaje de
+            
+            if (!$evento) {
+            $respuesta = [
+            'message' => 'Evento no encontrado',
+            'status' => 404, // No encontrado
+            ];
+            return response()->json($respuesta, 404);
+            }
+            // Retornar el recurso recuperado
+            $respuesta = [
+            'evento' => $evento,
+            'status' => 200, // OK
+            ];
 
         return response()->json($evento, 200);
     }
@@ -80,9 +102,26 @@ class EventoController extends Controller
      */
     public function destroy(Evento $evento)
     {
+        // Si el recurso no se pudo recuperar, retornar un mensaje de
+         
+        if (!$evento) {
+            $respuesta = [
+            'message' => 'Evento no encontrado',
+            'status' => 404, // No encontrado
+            ];
+            return response()->json($respuesta, 404);
+        }
+        // Eliminar el recurso especificado
         $evento->delete();
+        // Retornar un mensaje de éxito
+        $respuesta = [
+            'message' => 'Evento eliminado',
+            'status' => 200, // OK
+        ];
 
-        return response()->noContent();
+        return response()->json($respuesta);
+
+       
     }
     public function registrarAsistentes(Request $request, Evento $evento)
     {
