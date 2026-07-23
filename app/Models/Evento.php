@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use Database\Factories\EventoFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/** @use HasFactory<EventoFactory> */
 class Evento extends Model
 {
+    use HasFactory;
+
     protected $fillable = ['titulo', 'descripcion', 'fecha_hora', 'lugar'];
 
 

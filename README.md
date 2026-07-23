@@ -12,6 +12,7 @@ Este proyecto es una API REST desarrollada con Laravel para gestionar informaci�
 - Gestión de ponentes
 - Gestión de asistentes
 - Registro de asistentes a un evento
+- Carga de datos de ejemplo para probar la API rápidamente
 - Pruebas automatizadas con PHPUnit
 
 ## Rutas de la API
@@ -49,6 +50,22 @@ php artisan test
 ```
 
 También puedes correr pruebas específicas de la API si lo necesitas.
+
+## Carga de datos de ejemplo
+
+El proyecto incluye factories para generar registros de ejemplo de eventos, ponentes y asistentes. Puedes usarlos con:
+
+```bash
+php artisan tinker
+```
+
+Y luego ejecutar comandos como:
+
+```php
+App\Models\Evento::factory()->count(5)->create();
+App\Models\Ponente::factory()->count(5)->create();
+App\Models\Asistente::factory()->count(10)->create();
+```
 
 ## Correr el servidor
 
